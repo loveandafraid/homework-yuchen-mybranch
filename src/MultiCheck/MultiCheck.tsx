@@ -1,6 +1,6 @@
 import './MultiCheck.css';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 
 export type Option = {
   label: string,
@@ -29,6 +29,33 @@ type Props = {
 
 const MultiCheck: React.FunctionComponent<Props> = (props): JSX.Element => {
   const columns = props.columns || 1;
+
+  // 内部 state，用于跟踪当前选中的 option 值
+  const [selectedValues, setSelectedValues] = useState<string[]>(props.values || []);
+
+  // 当父组件 values 改变时，更新内部 state
+  useEffect(() => {
+    setSelectedValues(props.values || []);
+  }, [props.values]);
+
+  // 切换单个 option 的选中状态
+  function toggleOption(value: string) {
+    let nextSelected: string[];
+    if (selectedValues.includes(value)) {
+      // 取消选中
+      nextSelected = selectedValues.filter(v => v !== value);
+    } else {
+      // 选中
+      nextSelected = [...selectedValues, value];
+    }
+    setSelectedValues(nextSelected);
+
+    // 通知父组件
+    if (props.onChange) {
+      const selectedOptions = props.options.filter(opt => nextSelected.includes(opt.value));
+      props.onChange(selectedOptions);
+    }
+  }
 
   // 构建多列数组
   const columnsArray: Option[][] = [];
