@@ -28,9 +28,36 @@ type Props = {
 }
 
 const MultiCheck: React.FunctionComponent<Props> = (props): JSX.Element => {
-  return <div className='MultiCheck'>
-    {/* TODO */}
-  </div>
+  const columns = props.columns || 1;
+
+  // 构建多列数组
+  const columnsArray: Option[][] = [];
+  for (let i = 0; i < columns; i++) {
+    columnsArray.push([]);
+  }
+  props.options.forEach((opt, index) => {
+    const colIndex = index % columns;
+    columnsArray[colIndex].push(opt);
+  });
+
+  return (
+    <div className="MultiCheck">
+      {props.label && <div className="MultiCheck-label">{props.label}</div>}
+
+      <div className="MultiCheck-columns">
+        {columnsArray.map((colOptions, i) => (
+          <div key={i} className="MultiCheck-column">
+            {colOptions.map(opt => (
+              <label key={opt.value} className="MultiCheck-option">
+                <input type="checkbox" />
+                {opt.label}
+              </label>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 export default MultiCheck;

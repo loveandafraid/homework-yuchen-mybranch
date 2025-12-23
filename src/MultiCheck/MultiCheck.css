@@ -1,3 +1,25 @@
-/* TODO */
 .MultiCheck {
-}
+    border: 1px solid #ccc;
+    padding: 10px;
+    width: max-content;
+  }
+  
+  .MultiCheck-label {
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+  
+  .MultiCheck-columns {
+    display: flex; /* 多列横向排列 */
+  }
+  
+  .MultiCheck-column {
+    display: flex;
+    flex-direction: column; /* 列内从上到下排列 */
+    margin-right: 20px; /* 列间距 */
+  }
+  
+  .MultiCheck-option {
+    margin-bottom: 5px; /* 选项间距 */
+  }
+  
