@@ -18,12 +18,14 @@ const MultiCheck: React.FunctionComponent<Props> = (props): JSX.Element => {
   const columns = props.columns || 1;
   const [selectedValues, setSelectedValues] = useState<string[]>(props.values || []);
 
+  // 同步父组件传入的 values
   useEffect(() => {
     setSelectedValues(props.values || []);
   }, [props.values]);
 
   // 判断是否所有选项都被选中
-  const isAllSelected = props.options.length > 0 &&
+  const isAllSelected =
+    props.options.length > 0 &&
     props.options.every(opt => selectedValues.includes(opt.value));
 
   // 切换单个 option
@@ -35,8 +37,12 @@ const MultiCheck: React.FunctionComponent<Props> = (props): JSX.Element => {
       nextSelected = [...selectedValues, value];
     }
     setSelectedValues(nextSelected);
+
+    // 通知父组件
     if (props.onChange) {
-      const selectedOptions = props.options.filter(opt => nextSelected.includes(opt.value));
+      const selectedOptions = props.options.filter(opt =>
+        nextSelected.includes(opt.value)
+      );
       props.onChange(selectedOptions);
     }
   }
@@ -50,8 +56,12 @@ const MultiCheck: React.FunctionComponent<Props> = (props): JSX.Element => {
       nextSelected = props.options.map(opt => opt.value);
     }
     setSelectedValues(nextSelected);
+
+    // 通知父组件
     if (props.onChange) {
-      const selectedOptions = props.options.filter(opt => nextSelected.includes(opt.value));
+      const selectedOptions = props.options.filter(opt =>
+        nextSelected.includes(opt.value)
+      );
       props.onChange(selectedOptions);
     }
   }
