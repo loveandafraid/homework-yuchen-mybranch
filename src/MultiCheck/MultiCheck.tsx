@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 export type Option = {
   label: string;
   value: string;
-}
+};
 
 type Props = {
   label?: string;
@@ -12,7 +12,7 @@ type Props = {
   columns?: number;
   values?: string[];
   onChange?: (options: Option[]) => void;
-}
+};
 
 const MultiCheck: React.FunctionComponent<Props> = (props): JSX.Element => {
   const columns = props.columns || 1;
@@ -28,7 +28,7 @@ const MultiCheck: React.FunctionComponent<Props> = (props): JSX.Element => {
     props.options.length > 0 &&
     props.options.every(opt => selectedValues.includes(opt.value));
 
-  // 切换单个 option
+  // 切换单个选项
   function toggleOption(value: string) {
     let nextSelected: string[];
     if (selectedValues.includes(value)) {
@@ -38,7 +38,7 @@ const MultiCheck: React.FunctionComponent<Props> = (props): JSX.Element => {
     }
     setSelectedValues(nextSelected);
 
-    // 通知父组件
+    // 通知父组件选中状态变化
     if (props.onChange) {
       const selectedOptions = props.options.filter(opt =>
         nextSelected.includes(opt.value)
@@ -57,7 +57,7 @@ const MultiCheck: React.FunctionComponent<Props> = (props): JSX.Element => {
     }
     setSelectedValues(nextSelected);
 
-    // 通知父组件
+    // 通知父组件选中状态变化
     if (props.onChange) {
       const selectedOptions = props.options.filter(opt =>
         nextSelected.includes(opt.value)
@@ -66,7 +66,7 @@ const MultiCheck: React.FunctionComponent<Props> = (props): JSX.Element => {
     }
   }
 
-  // 多列显示逻辑
+  // 多列布局
   const columnsArray: Option[][] = [];
   for (let i = 0; i < columns; i++) {
     columnsArray.push([]);
@@ -80,7 +80,7 @@ const MultiCheck: React.FunctionComponent<Props> = (props): JSX.Element => {
     <div className="MultiCheck">
       {props.label && <div className="MultiCheck-label">{props.label}</div>}
 
-      {/* Select All 选项 */}
+      {/* Select All 复选框 */}
       <label className="MultiCheck-option">
         <input
           type="checkbox"
@@ -90,7 +90,7 @@ const MultiCheck: React.FunctionComponent<Props> = (props): JSX.Element => {
         Select All
       </label>
 
-      {/* 多列显示选项 */}
+      {/* 多列选项 */}
       <div className="MultiCheck-columns">
         {columnsArray.map((colOptions, i) => (
           <div key={i} className="MultiCheck-column">
